@@ -11,6 +11,26 @@
                   httpPort="9080"
                   httpsPort="9443" />
 
+    <!-- PostgreSQL JDBC Driver -->
+    <library id="PostgreSQLLib">
+        <fileset dir="${server.config.dir}/jdbc"
+                 includes="postgresql-*.jar"/>
+    </library>
+
+    <!-- Application DataSource -->
+    <dataSource jndiName="jdbc/CollabSpaceDS">
+
+        <jdbcDriver libraryRef="PostgreSQLLib"/>
+
+        <properties.postgresql
+                serverName="postgres"
+                portNumber="5432"
+                databaseName="${APP_DB_NAME}"
+                user="${APP_DB_USER}"
+                password="${APP_DB_PASSWORD}"/>
+
+    </dataSource>
+
     <webApplication location="collab-space.war"
                     contextRoot="/" />
 
