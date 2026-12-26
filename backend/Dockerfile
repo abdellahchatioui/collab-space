@@ -10,6 +10,12 @@ RUN mvn --batch-mode --no-transfer-progress clean package -DskipTests
 FROM icr.io/appcafe/open-liberty:full-java21-openj9-ubi-minimal
 
 COPY --chown=1001:0 src/main/liberty/config /config/
-COPY --chown=1001:0 --from=build /workspace/target/collab-space.war /config/apps/
+
+COPY --chown=1001:0 --from=build \
+    /workspace/target/collab-space.war /config/apps/
+
+COPY --chown=1001:0 --from=build \
+    /workspace/target/jdbc/ \
+    /opt/ol/wlp/usr/servers/defaultServer/jdbc/
 
 RUN configure.sh
