@@ -1,10 +1,49 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+
 import App from './App.jsx';
+import keycloak from './auth/keycloak.js';
+
 import './style.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+const root = ReactDOM.createRoot(
+  document.getElementById('root')
 );
+
+async function bootstrap() {
+  try {
+    const authenticated = await keycloak.init({
+    onLoad: 'check-sso',
+    pkceMethod: 'S256',
+    checkLoginIframe: false,
+  });
+
+    console.info(
+      '[Auth] Keycloak initialized.',
+      { authenticated }
+    );
+
+    root.render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>
+    );
+  } catch (error) {
+    console.error(
+      '[Auth] Keycloak initialization failed:',
+      error
+    );
+
+    root.render(
+      <main style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
+        <h1>Authentication initialization failed</h1>
+        <p>
+          Check that Keycloak is running and the frontend
+          authentication configuration is correct.
+        </p>
+      </main>
+    );
+  }
+}
+
+bootstrap();
