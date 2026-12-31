@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 
 import App from './App.jsx';
 import keycloak from './auth/keycloak.js';
+import { AuthProvider } from './auth/AuthProvider.jsx';
 
 import './style.css';
 
@@ -13,10 +14,10 @@ const root = ReactDOM.createRoot(
 async function bootstrap() {
   try {
     const authenticated = await keycloak.init({
-    onLoad: 'check-sso',
-    pkceMethod: 'S256',
-    checkLoginIframe: false,
-  });
+      onLoad: 'check-sso',
+      pkceMethod: 'S256',
+      checkLoginIframe: false,
+    });
 
     console.info(
       '[Auth] Keycloak initialized.',
@@ -25,7 +26,9 @@ async function bootstrap() {
 
     root.render(
       <React.StrictMode>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </React.StrictMode>
     );
   } catch (error) {
