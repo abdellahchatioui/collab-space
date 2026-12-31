@@ -24,6 +24,7 @@ services:
       APP_DB_NAME: ${APP_DB_NAME}
       APP_DB_USER: ${APP_DB_USER}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      OIDC_ISSUER: ${OIDC_ISSUER}
 
     # environment:
     #   DB_JDBC_URL: jdbc:postgresql://postgres:5432/${APP_DB_NAME}
